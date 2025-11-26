@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { LoginUserDto } from 'src/auth/dto/loginUser.dto';
 import { RegisterUserDto } from 'src/auth/dto/registerUser.dto';
 import { Repository } from 'typeorm';
 import { Users } from './entities/user.entity';
@@ -10,12 +11,12 @@ import { Users } from './entities/user.entity';
 export class UserService {
   constructor(@InjectRepository(Users) private user: Repository<Users>) {}
   createUser(registerUserDto: RegisterUserDto) {
-    // console.log('Creating user with data:', registerUserDto);
-    // Logic to create a user in the database
     const newUser = this.user.create(registerUserDto);
     return this.user.save(newUser);
   }
-  async loginUser(email: string, password: string) {
+
+  async loginUser(loginUserDto: LoginUserDto) {
+    const { email, password } = loginUserDto;
     const isValiduser = await this.user.findOneBy({ email });
     if (isValiduser) {
       const res = await bcrypt.compare(password, isValiduser.password);

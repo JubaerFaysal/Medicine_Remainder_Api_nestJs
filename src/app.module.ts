@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { Medicines } from './medicine_reminder/entities/medicines.entities';
 import { MedicineReminderModule } from './medicine_reminder/medicine_reminder.module';
 import { Users } from './user/entities/user.entity';
 import { UserModule } from './user/user.module';
@@ -19,7 +20,7 @@ import { UserModule } from './user/user.module';
       username: 'root',
       password: '01641420456',
       database: 'nest_project',
-      entities: [Users],
+      entities: [Users, Medicines],
       synchronize: true,
     }),
   ],
