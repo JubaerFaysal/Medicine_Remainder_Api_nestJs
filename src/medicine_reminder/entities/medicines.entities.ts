@@ -1,31 +1,53 @@
+// import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+// @Entity('medicines')
+// export class Medicines {
+//   @PrimaryGeneratedColumn()
+//   id: number;
+
+//   @Column('json')
+//   medicineNames: string[];
+
+//   @Column()
+//   dosage: string;
+
+//   @Column('json')
+//   times: { hour: number; minute: number };
+
+//   @Column()
+//   intakeTime: string;
+
+//   @Column({ default: true })
+//   isActive: boolean;
+
+//   @Column()
+//   createdAt: Date;
+
+//   @Column()
+//   endDate: Date;
+// }
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
-@Entity('medicines')
-export class Medicines {
+@Entity('Medicine_reminder')
+export class MedicineReminder {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column('json')
-  medicineNames: string[];
+  @Column({ type: 'time' })
+  alarm_time: string;
+
+  @Column('simple-array')
+  medicine_name: string[];
 
   @Column()
-  dosage: string;
-
-  @Column()
-  frequency: string;
-
-  @Column('json')
-  times: { hour: number; minute: number }[];
-
-  @Column()
-  intakeTime: string;
+  duration: number; // duration in days
 
   @Column({ default: true })
   isActive: boolean;
 
-  @Column()
-  createdAt: Date;
+  @Column({ type: 'date' })
+  startDate: Date;
 
-  @Column()
+  @Column({ type: 'date' })
   endDate: Date;
 }

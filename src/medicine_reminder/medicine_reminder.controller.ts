@@ -7,8 +7,8 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { CreateMedicineDto } from './dto/create.medicine.dto';
-import { UpdateMedicineDto } from './dto/update.medicine.dto';
+import { CreateMedicineReminderDto } from './dto/create.medicine.dto';
+import { UpdateMedicineReminderDto } from './dto/update.medicine.dto';
 import { MedicineReminderService } from './medicine_reminder.service';
 
 @Controller('medicine-reminder')
@@ -20,12 +20,15 @@ export class MedicineReminderController {
   }
 
   @Post()
-  createMedicine(@Body() dto: CreateMedicineDto) {
+  createMedicine(@Body() dto: CreateMedicineReminderDto) {
     return this.service.createMedicine(dto);
   }
 
   @Patch(':id')
-  UpdateMedicineDto(@Param('id') id: string, @Body() dto: UpdateMedicineDto) {
+  UpdateMedicineDto(
+    @Param('id') id: string,
+    @Body() dto: UpdateMedicineReminderDto,
+  ) {
     return this.service.update(+id, dto);
   }
 
